@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>3D Lamborghini Showcase — Multiple Models Experience</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<link rel="stylesheet" href="car.css"/>
+</head>
+<body>
+
+<nav>
+  <a href="#intro">Home</a>
+  <a href="#features">Features</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#specs">Specs</a>
+  <a href="#car3D">Models</a>
+</nav>
+
+<!-- Fullscreen Modal -->
+<div id="fullscreenModal" class="fullscreen-modal">
+  <div class="fullscreen-content">
+    <button class="close-fullscreen" id="closeFullscreen">×</button>
+    <model-viewer id="mv-fullscreen"
+      camera-controls
+      auto-rotate
+      rotation-per-second="15deg"
+      environment-image="neutral"
+      exposure="1.2"
+      shadow-intensity="1"
+      shadow-softness="0.8"
+      style="background: transparent;">
+    </model-viewer>
+  </div>
+</div>
+
+<!---hero-section-->
+<div class="overlay" aria-hidden="true"></div>
+<video id="scrollVideo" src="asset/car3.mp4" preload="metadata" muted playsinline></video>
+
+<section id="intro" class="section">
+  <div>
+    <h1>Scroll To Reveal</h1>
+    <p>Experience the ultimate luxury with our collection of Lamborghini supercars.</p>
+    <a class="cta" href="#features" role="button" aria-label="Explore features">Explore Features</a>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div>
+    <h1 style="color: #ff4d4d;">Lamborghini Collection</h1>
+    <p>Multiple models, one legendary heritage of performance and style.</p>
+  </div>
+</section>
+
+<section id="gallery" class="section">
+  <div>
+    <h2>Designed For Performance</h2>
+    <p>Each model represents the pinnacle of Italian automotive engineering.</p>
+  </div>
+</section>
+
+<section id="specs" class="section">
+  <div>
+    <h2>Advanced Engineering</h2>
+    <p>Precision built, race-level chassis engineering across our entire fleet.</p>
+  </div>
+</section>
+
+<!-- CAR 3D SHOWCASE WITH MULTIPLE MODELS -->
+<section id="car3D" aria-labelledby="car-title">
+  <div class="car-title" id="car-title">Huracán EVO</div>
+
+  <!-- Model Navigation -->
+  <div class="model-nav prev" id="prevModel">‹</div>
+  <div class="model-nav next" id="nextModel">›</div>
+
+  <!-- Model Indicators -->
+  <div class="model-indicators" id="modelIndicators">
+    <div class="model-dot active" data-model="0"></div>
+    <div class="model-dot" data-model="1"></div>
+    <div class="model-dot" data-model="2"></div>
+  </div>
+
+  <div class="specs left" id="specLeft">
+    <p><strong>Power</strong> <span id="powerValue">630 hp</span></p>
+    <p><strong>0-100</strong> <span id="accelValue">3.1s</span></p>
+    <p><strong>Chassis</strong> <span id="chassisValue">Carbon Fiber</span></p>
+  </div>
+
+  <div class="scene" aria-hidden="false">
+    <div class="scene-wrap" id="sceneWrap">
+      <!-- cinematic backlights -->
+      <div class="cine-key" id="cineKey"></div>
+      <div class="cine-rim" id="cineRim"></div>
+
+      <!-- Multiple model-viewers (only one visible at a time) -->
+      <model-viewer id="mv"
+        src="assets/car2.glb"
+        alt="Lamborghini 3D Model"
+        camera-controls
+        disable-pan
+        disable-zoom
+        auto-rotate
+        rotation-per-second="20deg"
+        interpolation-decay="250"
+        environment-image="neutral"
+        exposure="1.15"
+        shadow-intensity="0.95"
+        shadow-softness="0.9"
+        field-of-view="26deg"
+        min-camera-orbit="-20deg 42deg 80%"
+        max-camera-orbit="60deg 90deg 130%"
+        interaction-prompt="auto"
+        style="--s:1.18;">
+      </model-viewer>
+
+      <div class="ground-light" id="groundLight"></div>
+      <div class="ground-spot" id="groundSpot"></div>
+      <div class="reflection" id="reflection"></div>
+
+      <div class="interaction-hint" id="hint">Drag to rotate • Release to snap back</div>
+    </div>
+  </div>
+
+  <div class="specs right" id="specRight">
+    <p><strong>Torque</strong> <span id="torqueValue">600 Nm</span></p>
+    <p><strong>Top Speed</strong> <span id="speedValue">325 km/h</span></p>
+    <p><strong>Weight</strong> <span id="weightValue">1422 kg</span></p>
+  </div>
+
+  <button class="view-model-btn" id="viewModelBtn">View Model</button>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="featuresSection">
+  <div class="features-grid">
+    <div class="feature-card animate-on-scroll">
+      <h3>Design, Dynamics, Drama</h3>
+      <h4>V12 Symphony</h4>
+      <p>High-revving output with instant throttle response.</p>
+    </div>
+    <div class="feature-card animate-on-scroll">
+      <h3>Aerodynamic Excellence</h3>
+      <h4>Adaptive Aero</h4>
+      <p>Downforce on demand with active flaps and ducts.</p>
+    </div>
+    <div class="feature-card animate-on-scroll">
+      <h3>Structural Integrity</h3>
+      <h4>Carbon Core</h4>
+      <p>Ultra-stiff monocoque for precision handling.</p>
+    </div>
+    <div class="feature-card animate-on-scroll">
+      <h3>Advanced Steering</h3>
+      <h4>Rear Steering</h4>
+      <p>Agility at low speed, stability at high speed.</p>
+    </div>
+    <div class="feature-card animate-on-scroll">
+      <h3>Traction Control</h3>
+      <h4>Torque Vectoring</h4>
+      <p>Corner-exit traction for sharper lines.</p>
+    </div>
+    <div class="feature-card animate-on-scroll">
+      <h3>Suspension Technology</h3>
+      <h4>Active Dampers</h4>
+      <p>Road-reading suspension for comfort and control.</p>
+    </div>
+    <div class="feature-card animate-on-scroll">
+      <h3>Braking Performance</h3>
+      <h4>Carbon Brakes</h4>
+      <p>Repeatable, fade-resistant stopping power.</p>
+    </div>
+    <div class="feature-card animate-on-scroll">
+      <h3>Wheel Technology</h3>
+      <h4>Forged Wheels</h4>
+      <p>Lightweight unsprung mass for response.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="gallery-section" id="gallerySection">
+  <h2 class="gallery-title animate-on-scroll">Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item animate-on-scroll">
+      <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&h=400&fit=crop" alt="Lamborghini Front View" loading="lazy">
+    </div>
+    <div class="gallery-item animate-on-scroll">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop" alt="Lamborghini Side Profile" loading="lazy">
+    </div>
+    <div class="gallery-item animate-on-scroll">
+      <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop" alt="Lamborghini Interior" loading="lazy">
+    </div>
+    <div class="gallery-item animate-on-scroll">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=400&fit=crop" alt="Lamborghini Engine" loading="lazy">
+    </div>
+    <div class="gallery-item animate-on-scroll">
+      <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&h=400&fit=crop" alt="Lamborghini Rear View" loading="lazy">
+    </div>
+    <div class="gallery-item animate-on-scroll">
+      <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&h=400&fit=crop" alt="Lamborghini Details" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- THIRD CINEMATIC VIDEO SECTION -->
+<section id="cinematic3" class="video-section" aria-label="Cinematic Sequence">
+  <div class="video-sticky">
+    <div class="video-stage">
+      <video id="scrollVideo2" src="asset/car2.mp4" preload="metadata" muted playsinline></video>
+
+      <!-- Cinematic overlays -->
+      <div class="cine3-title" id="cine3Title">
+        <span class="beam"></span>
+        <span class="text">Aventador EVO</span>
+      </div>
+
+      <div class="cine3-info right" id="cine3InfoRight">
+        <h3>Active Aero</h3>
+        <p>Dynamic intakes optimize cooling and downforce.</p>
+      </div>
+
+      <div class="cine3-info left" id="cine3InfoLeft">
+        <h3>Carbon Architecture</h3>
+        <p>Monocoque stiffness for razor‑sharp response.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#models">Models</a>
+      <a href="#dealership">Dealership</a>
+      <a href="#service">Service</a>
+      <a href="#contact">Contact</a>
+      <a href="#news">News</a>
+    </div>
+    <div class="footer-social">
+      <a href="#" class="social-icon" aria-label="Facebook">f</a>
+      <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+      <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+      <a href="#" class="social-icon" aria-label="YouTube">▶</a>
+    </div>
+    <p>&copy; 2025 Lamborghini. All rights reserved. Designed for automotive excellence.</p>
+  </div>
+</footer>
+<script src="car.js"></script>
+</body>
+</html>

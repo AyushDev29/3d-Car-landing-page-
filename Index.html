@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>3D Lamborghini Showcase — Multiple Models Experience</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<link rel="stylesheet" href="car.css"/>
+<style>
+  model-viewer {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#intro">L<span>·</span></a>
+  <a href="#intro">Discover</a>
+  <a href="#features">The craft</a>
+  <a href="#gallery">Gallery</a>
+  <a class="nav-cta" href="#car3D">Explore models <span>↗</span></a>
+</nav>
+
+<!-- Fullscreen Modal -->
+<div id="fullscreenModal" class="fullscreen-modal">
+  <div class="fullscreen-content">
+    <button class="close-fullscreen" id="closeFullscreen">×</button>
+    <model-viewer id="mv-fullscreen"
+      camera-controls
+      auto-rotate
+      rotation-per-second="15deg"
+      environment-image="neutral"
+      exposure="1.2"
+      shadow-intensity="1"
+      shadow-softness="0.8"
+      style="background: transparent;">
+    </model-viewer>
+  </div>
+</div>
+
+<!---hero-section-->
+<div class="overlay" aria-hidden="true"></div>
+<video id="scrollVideo" src="asset/car3.mp4" preload="metadata" muted playsinline></video>
+
+<section id="intro" class="section">
+  <div>
+    <div class="eyebrow"><i></i> AUTOMOBILI LAMBORGHINI · EST. 1963</div>
+    <h1>BUILT TO<br><em>BE UNREAL.</em></h1>
+    <p>Raw power. Unmistakable presence.<br>Every drive, a moment beyond the ordinary.</p>
+    <a class="cta" href="#car3D" role="button">Discover the collection <span>↗</span></a>
+    <div class="hero-index"><span>01</span> / THE ART OF THE UNEXPECTED</div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="story-card story-left"><span>01 / THE COLLECTION</span><h1>Lamborghini<br><em>Collection</em></h1><p>Multiple expressions of one unmistakable spirit.</p><a href="#car3D">Meet the machines ↘</a></div>
+</section>
+
+<section id="gallery" class="section">
+  <div class="story-card story-right"><span>02 / FORM & FUNCTION</span><h2>Designed for<br><em>performance.</em></h2><p>Every surface shapes the air. Every detail earns its place.</p><a href="#featuresSection">Explore the design ↘</a></div>
+</section>
+
+<section id="specs" class="section">
+  <div class="story-card story-left"><span>03 / ENGINEERED WITHOUT COMPROMISE</span><h2>Advanced<br><em>engineering.</em></h2><p>Precision, material science and instinct come together at speed.</p><a href="#car3D">Step inside the garage ↘</a></div>
+</section>
+
+<!-- CAR 3D SHOWCASE WITH MULTIPLE MODELS -->
+<section id="car3D" aria-labelledby="car-title">
+  <div class="car-title" id="car-title">Huracán EVO</div>
+
+  <!-- Model Navigation -->
+  <div class="model-nav prev" id="prevModel">‹</div>
+  <div class="model-nav next" id="nextModel">›</div>
+
+  <!-- Model Indicators -->
+  <div class="model-indicators" id="modelIndicators">
+    <div class="model-dot active" data-model="0"></div>
+    <div class="model-dot" data-model="1"></div>
+    <div class="model-dot" data-model="2"></div>
+  </div>
+
+  <div class="specs left" id="specLeft">
+    <p><strong>Power</strong> <span id="powerValue">630 hp</span></p>
+    <p><strong>0-100</strong> <span id="accelValue">3.1s</span></p>
+    <p><strong>Chassis</strong> <span id="chassisValue">Carbon Fiber</span></p>
+  </div>
+
+  <div class="scene" aria-hidden="false">
+    <div class="scene-wrap" id="sceneWrap">
+      <div class="garage-ceiling"></div><div class="garage-wall"></div><div class="garage-floor"></div>
+      <div class="garage-light light-one"></div><div class="garage-light light-two"></div>
+      <div class="garage-mark">TORINO <span>·</span> ITALIA</div>
+      <div class="model-fallback" id="modelFallback">LOADING VEHICLE<span>Preparing the 3D experience</span></div>
+      <!-- cinematic backlights -->
+      <div class="cine-key" id="cineKey"></div>
+      <div class="cine-rim" id="cineRim"></div>
+
+      <!-- Multiple model-viewers (only one visible at a time) -->
+      <model-viewer id="mv"
+        src="./assets/car2.glb"
+        alt="Lamborghini 3D Model"
+        camera-controls
+        disable-pan
+        disable-zoom
+        auto-rotate
+        rotation-per-second="20deg"
+        interpolation-decay="250"
+        environment-image="neutral"
+        exposure="1.4"
+        shadow-intensity="0.95"
+        shadow-softness="0.9"
+        field-of-view="35deg"
+        camera-orbit="45deg 75deg 105%"
+        camera-target="auto auto auto"
+        min-camera-orbit="auto 30deg 75%"
+        max-camera-orbit="auto 110deg 150%"
+        interaction-prompt="auto"
+        loading="eager"
+        style="--s:1.18; width: 100%; height: 100%; background: transparent; display: block;">
+      </model-viewer>
+
+      <div class="ground-light" id="groundLight"></div>
+      <div class="ground-spot" id="groundSpot"></div>
+      <div class="reflection" id="reflection"></div>
+
+      <div class="interaction-hint" id="hint">Drag to rotate • Release to snap back</div>
+    </div>
+  </div>
+
+  <div class="specs right" id="specRight">
+    <p><strong>Torque</strong> <span id="torqueValue">600 Nm</span></p>
+    <p><strong>Top Speed</strong> <span id="speedValue">325 km/h</span></p>
+    <p><strong>Weight</strong> <span id="weightValue">1422 kg</span></p>
+  </div>
+
+  <button class="view-model-btn" id="viewModelBtn">View Model</button>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="featuresSection">
+  <div class="section-heading"><span>ENGINEERED TO EXCITE</span><h2>Every line has<br><em>a purpose.</em></h2><p>Performance is never one thing. It is the perfect tension between power, air, material and instinct.</p><div class="feature-metrics"><div><strong>01</strong><span>POWER<br>REIMAGINED</span></div><div><strong>02</strong><span>FORM<br>WITH INTENT</span></div><div><strong>03</strong><span>BUILT FOR<br>FEELING</span></div></div><a class="feature-all-link" href="#car3D">EXPLORE THE MACHINES <b>↗</b></a></div>
+  <div class="features-grid">
+    <button class="feature-card part-card animate-on-scroll" data-part="V12 engine" data-kicker="POWERTRAIN · NATURALLY ASPIRATED" data-copy="A high-revving V12 delivers immediate response and a rising mechanical crescendo. Explore the architecture, airflow and power delivery behind Lamborghini performance." data-image="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1600&q=85">
+      <h3>Design, Dynamics, Drama</h3>
+      <h4>V12 Symphony</h4>
+      <p>High-revving output with instant throttle response.</p>
+      <span class="part-open">Explore component ↗</span></button>
+    <button class="feature-card part-card animate-on-scroll" data-part="Active aerodynamics" data-kicker="AERODYNAMICS · ALA SYSTEM" data-copy="Active aerodynamic surfaces adapt to the driving situation, balancing low drag with the downforce needed for confident high-speed cornering." data-image="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=85">
+      <h3>Aerodynamic Excellence</h3>
+      <h4>Adaptive Aero</h4>
+      <p>Downforce on demand with active flaps and ducts.</p>
+      <span class="part-open">Explore component ↗</span></button>
+    <button class="feature-card part-card animate-on-scroll" data-part="Carbon-fibre chassis" data-kicker="CHASSIS · LIGHTWEIGHT STRUCTURE" data-copy="A rigid carbon-fibre structure helps reduce mass while creating a precise foundation for suspension, steering and braking forces." data-image="https://images.unsplash.com/photo-1503376780353-7e6692767e70?auto=format&fit=crop&w=1600&q=85">
+      <h3>Structural Integrity</h3>
+      <h4>Carbon Core</h4>
+      <p>Ultra-stiff monocoque for precision handling.</p>
+      <span class="part-open">Explore component ↗</span></button>
+    <button class="feature-card part-card animate-on-scroll" data-part="Rear-wheel steering" data-kicker="STEERING · FOUR-WHEEL CONTROL" data-copy="Rear-wheel steering sharpens low-speed agility and adds composure at speed, helping the car respond naturally to the driver." data-image="https://images.unsplash.com/photo-1503376780353-7e6692767e70?auto=format&fit=crop&w=1600&q=85">
+      <h3>Advanced Steering</h3>
+      <h4>Rear Steering</h4>
+      <p>Agility at low speed, stability at high speed.</p>
+      <span class="part-open">Explore component ↗</span></button>
+    <button class="feature-card part-card animate-on-scroll" data-part="Torque vectoring" data-kicker="DRIVETRAIN · CORNERING CONTROL" data-copy="Torque is directed to support traction through a corner and help the car put power down cleanly on exit." data-image="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1600&q=85">
+      <h3>Traction Control</h3>
+      <h4>Torque Vectoring</h4>
+      <p>Corner-exit traction for sharper lines.</p>
+      <span class="part-open">Explore component ↗</span></button>
+    <button class="feature-card part-card animate-on-scroll" data-part="Adaptive suspension" data-kicker="CHASSIS · ACTIVE DAMPING" data-copy="Adaptive dampers respond to the road and driving mode, balancing body control with usable comfort." data-image="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=85">
+      <h3>Suspension Technology</h3>
+      <h4>Active Dampers</h4>
+      <p>Road-reading suspension for comfort and control.</p>
+      <span class="part-open">Explore component ↗</span></button>
+    <button class="feature-card part-card animate-on-scroll" data-part="Carbon-ceramic brakes" data-kicker="BRAKING · HIGH-PERFORMANCE SYSTEM" data-copy="Large carbon-ceramic discs provide confident stopping performance and resist fade under repeated hard use." data-image="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1600&q=85">
+      <h3>Braking Performance</h3>
+      <h4>Carbon Brakes</h4>
+      <p>Repeatable, fade-resistant stopping power.</p>
+      <span class="part-open">Explore component ↗</span></button>
+    <button class="feature-card part-card animate-on-scroll" data-part="Forged wheels" data-kicker="WHEELS · REDUCED UNSPRUNG MASS" data-copy="Lightweight forged wheels help reduce unsprung mass for responsive steering and suspension action." data-image="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=85">
+      <h3>Wheel Technology</h3>
+      <h4>Forged Wheels</h4>
+      <p>Lightweight unsprung mass for response.</p>
+      <span class="part-open">Explore component ↗</span></button>
+  </div>
+</section>
+
+<section class="part-detail" id="partDetail" aria-hidden="true">
+  <button class="part-close" id="partClose" aria-label="Close component details">×</button>
+  <div class="part-detail-visual"><img class="part-detail-image" id="partDetailImage" alt="Automotive component detail"><div class="visual-caption">ENGINEERED IN ITALY <span>·</span> AUTOMOBILI LAMBORGHINI</div></div>
+  <div class="part-detail-copy"><span id="partDetailKicker"></span><h2 id="partDetailTitle"></h2><p id="partDetailText"></p><small>COMPONENT SPOTLIGHT · VISUAL REFERENCE</small><a class="detail-back" id="detailBack" href="#featuresSection">← BACK TO COMPONENTS</a></div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="gallery-section" id="gallerySection">
+  <div class="section-heading"><span>THE DETAILS</span><h2>Made to be<br><em>remembered.</em></h2></div>
+  <h2 class="gallery-title animate-on-scroll">Gallery</h2>
+  <div class="gallery-grid">
+<article class="gallery-item animate-on-scroll"><img src="https://images.unsplash.com/photo-1522037576655-7a93ce0f4d10?auto=format&fit=crop&w=1600&q=90" alt="Lamborghini Revuelto in the city" loading="lazy"><div class="gallery-caption"><span>01 / V12 HYBRID</span><h3>REVUELTO</h3><p>The new shape of a V12 icon.</p></div></article>
+<article class="gallery-item animate-on-scroll"><img src="https://i.auto-bild.de/ir_img/3/8/0/7/1/9/5/Gallardo_16_9-87f1e24870672dc6.jpg?impolicy=leadteaser" alt="Yellow Lamborghini Gallardo on a road" loading="lazy"><div class="gallery-caption"><span>02 / V10 CLASSIC</span><h3>GALLARDO</h3><p>The V10 that welcomed a new generation.</p></div></article>
+<article class="gallery-item animate-on-scroll"><img src="https://spots.ag/2025/05/19/lamborghini-revuelto-ebcba-c421519052025235230_1.jpg" alt="Lamborghini Revuelto at night" loading="lazy"><div class="gallery-caption"><span>03 / NIGHT RUN</span><h3>REVUELTO · NOTTE</h3><p>Angular light, unmistakable presence.</p></div></article>
+<article class="gallery-item animate-on-scroll"><img src="https://hips.hearstapps.com/hmg-prod/images/gallardo-31-6442d3da29a30.jpg?resize=1200%3A%2A" alt="Lamborghini Gallardo on a mountain road" loading="lazy"><div class="gallery-caption"><span>04 / PURE DRIVER</span><h3>GALLARDO</h3><p>A naturally aspirated legend in motion.</p></div></article>
+<article class="gallery-item animate-on-scroll"><img src="https://images.unsplash.com/photo-1522037576655-7a93ce0f4d10?auto=format&fit=crop&w=1600&q=90" alt="Lamborghini Revuelto design" loading="lazy"><div class="gallery-caption"><span>05 / SCULPTED AIR</span><h3>REVUELTO</h3><p>Form shaped by speed and airflow.</p></div></article>
+<article class="gallery-item animate-on-scroll"><img src="https://images.unsplash.com/photo-1522037576655-7a93ce0f4d10?auto=format&fit=crop&w=1600&q=90" alt="Lamborghini Revuelto on a winter city street" loading="lazy"><div class="gallery-caption"><span>06 / THE ORIGINAL EDGE</span><h3>REVUELTO</h3><p>Sharp lines. A sound all its own.</p></div></article>
+</div>
+</section>
+
+<!-- THIRD CINEMATIC VIDEO SECTION -->
+<section id="cinematic3" class="video-section" aria-label="Cinematic Sequence">
+  <div class="video-sticky">
+    <div class="video-stage">
+      <video id="scrollVideo2" src="asset/car2.mp4" preload="metadata" muted playsinline></video>
+
+      <!-- Cinematic overlays -->
+      <div class="cine3-title" id="cine3Title">
+        <span class="beam"></span>
+        <span class="text">Aventador EVO</span>
+      </div>
+
+      <div class="cine3-info right" id="cine3InfoRight">
+        <h3>Active Aero</h3>
+        <p>Dynamic intakes optimize cooling and downforce.</p>
+      </div>
+
+      <div class="cine3-info left" id="cine3InfoLeft">
+        <h3>Carbon Architecture</h3>
+        <p>Monocoque stiffness for razor‑sharp response.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="rear-signature" aria-hidden="true">
+    <div class="rear-wing"></div><div class="rear-lamp left-lamp"></div><div class="rear-lamp right-lamp"></div>
+    <div class="rear-name">LAMBORGHINI</div><div class="rear-diffuser"></div><div class="rear-exhaust exhaust-left"></div><div class="rear-exhaust exhaust-right"></div>
+    <div class="rear-glow"></div>
+  </div>
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#models">Models</a>
+      <a href="#dealership">Dealership</a>
+      <a href="#service">Service</a>
+      <a href="#contact">Contact</a>
+      <a href="#news">News</a>
+    </div>
+    <div class="footer-social">
+      <a href="#" class="social-icon" aria-label="Facebook">f</a>
+      <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+      <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+      <a href="#" class="social-icon" aria-label="YouTube">▶</a>
+    </div>
+    <p>&copy; 2026 Lamborghini-inspired digital showcase. Crafted for automotive excellence.</p>
+  </div>
+</footer>
+<script src="car.js"></script>
+</body>
+</html>
+
+
